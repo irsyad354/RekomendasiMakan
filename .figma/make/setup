@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Pasang PHP (biner statis static-php-cli) dan Composer di ruang pengguna.
+set -euo pipefail
+
+BIN="$HOME/.local/bin"
+PHP_VERSION="8.5.8"
+mkdir -p "$BIN"
+
+if ! "$BIN/php" -v >/dev/null 2>&1; then
+  tmp="$(mktemp -d)"
+  curl -fsSL -o "$tmp/php.tgz" "https://dl.static-php.dev/static-php-cli/common/php-${PHP_VERSION}-cli-linux-x86_64.tar.gz"
+  tar -xzf "$tmp/php.tgz" -C "$BIN"
+  chmod +x "$BIN/php"
+  rm -rf "$tmp"
+fi
+
+if ! "$BIN/php" "$BIN/composer" --version >/dev/null 2>&1; then
+  curl -fsSL -o "$BIN/composer" https://getcomposer.org/download/latest-stable/composer.phar
+  chmod +x "$BIN/composer"
+fi
+
+"$BIN/php" -v | head -1

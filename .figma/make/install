@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export PATH="$HOME/.local/bin:$PATH"
+
+composer install --no-interaction --prefer-dist --no-progress
+pnpm install --prefer-offline
+
+# .env khusus preview Figma: SQLite + cookie sesi yang bekerja di dalam iframe HTTPS.
+[ -f .env ] || cp .env.example .env
+set_env() {
+  if grep -qE "^#? ?$1=" .env; then
+    sed -i -E "s|^#? ?$1=.*|$1=$2|" .env
+  else
+    printf '%s=%s\n' "$1" "$2" >> .env
+  fi
+}
+for key in DB_HOST DB_PORT DB_DATABASE DB_USERNAME DB_PASSWORD; do
+  sed -i -E "s|^$key=|# $key=|" .env
+done
+set_env DB_CONNECTION sqlite
+set_env FILESYSTEM_DISK public
+set_env SESSION_SAME_SITE none
+set_env SESSION_SECURE_COOKIE true
+set_env APP_URL "${FIGMA_PUBLIC_URL:-http://localhost:${PORT:-8000}}"
+grep -qE '^APP_KEY=.+' .env || php artisan key:generate --force --no-interaction
+
+touch database/database.sqlite
+php artisan migrate --force --no-interaction
+php artisan db:seed --force --no-interaction
+[ -L public/storage ] || php artisan storage:link --no-interaction
+php artisan optimize:clear >/dev/null
+
+pnpm run build

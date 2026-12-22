@@ -1,0 +1,10 @@
+{
+  "description": "Provides a lightweight, user-friendly web experience tailored to the features and workflows defined in the product requirements.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

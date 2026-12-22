@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export PATH="$HOME/.local/bin:$PATH"
+
+# Vite membangun ulang CSS/JS saat berubah; Laravel melayani halaman pada $PORT.
+exec pnpm exec concurrently --kill-others --names vite,laravel \
+  "vite build --watch" \
+  "php artisan serve --host=0.0.0.0 --port=${PORT}"

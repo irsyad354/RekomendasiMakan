@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('kode', '404')
+@section('icon', 'fa-map-location-dot')
+@section('judul', 'Halaman tidak ditemukan')
+@section('pesan', 'Tempat atau halaman yang kamu cari tidak ada, sudah dipindahkan, atau belum tayang.')

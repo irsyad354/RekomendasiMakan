@@ -1,0 +1,305 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views';
+@source '../js';
+
+@theme {
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+    --color-cream: #fff9f2;
+    --color-cream-deep: #faf2e9;
+    --color-accent: #f5e6d3;
+    --color-line: #efe2d2;
+    --color-primary: #d97736;
+    --color-primary-dark: #b85e22;
+    --color-primary-soft: #fcebdd;
+    --color-secondary: #8b4513;
+    --color-ink: #333333;
+    --color-muted: #7d6b5d;
+    --color-success: #2f855a;
+    --color-success-soft: #e6f4ea;
+    --color-danger: #c0392b;
+    --color-danger-soft: #fdecea;
+
+    --shadow-soft: 0 1px 2px rgb(139 69 19 / 0.04), 0 8px 24px -12px rgb(139 69 19 / 0.12);
+    --shadow-lift: 0 2px 4px rgb(139 69 19 / 0.05), 0 18px 40px -18px rgb(139 69 19 / 0.25);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        background-color: var(--color-cream);
+        color: var(--color-ink);
+        font-feature-settings: 'tnum' 0;
+    }
+
+    ::selection {
+        background: var(--color-primary-soft);
+    }
+
+    [id] {
+        scroll-margin-top: 6rem;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .btn-primary {
+        @apply bg-primary text-white hover:bg-primary-dark;
+    }
+    .btn-soft {
+        @apply bg-primary-soft text-primary-dark hover:bg-accent;
+    }
+    .btn-outline {
+        @apply border border-line bg-white text-ink hover:border-primary/40 hover:bg-cream;
+    }
+    .btn-ghost {
+        @apply text-muted hover:bg-cream-deep hover:text-ink;
+    }
+    .btn-danger {
+        @apply border border-danger/20 bg-white text-danger hover:bg-danger-soft;
+    }
+    .btn-sm {
+        @apply rounded-lg px-3 py-1.5 text-xs;
+    }
+
+    .card {
+        @apply rounded-2xl border border-line bg-white shadow-soft;
+    }
+
+    .label {
+        @apply mb-1.5 block text-sm font-medium text-ink;
+    }
+    .input {
+        @apply block w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 transition focus:border-primary focus:ring-4 focus:ring-primary/10 focus:outline-none disabled:bg-cream-deep disabled:text-muted;
+    }
+    .input-error {
+        @apply border-danger/60 focus:border-danger focus:ring-danger/10;
+    }
+    .hint {
+        @apply mt-1.5 text-xs text-muted;
+    }
+    .field-error {
+        @apply mt-1.5 flex items-start gap-1.5 text-xs text-danger;
+    }
+
+    .chip {
+        @apply inline-flex cursor-pointer items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-sm text-ink transition select-none hover:border-primary/50;
+    }
+    .peer:checked + .chip,
+    .chip-active {
+        @apply border-primary bg-primary-soft text-primary-dark;
+    }
+    .peer:focus-visible + .chip {
+        @apply outline-2 outline-offset-2 outline-primary;
+    }
+
+    .table-wrap {
+        @apply overflow-x-auto;
+    }
+    .tabel {
+        @apply w-full text-left text-sm;
+    }
+    .tabel th {
+        @apply border-b border-line px-4 py-3 text-xs font-medium tracking-wide text-muted uppercase;
+    }
+    .tabel td {
+        @apply border-b border-line/70 px-4 py-3.5 align-top;
+    }
+    .tabel tr:last-child td {
+        @apply border-b-0;
+    }
+
+    .nav-link {
+        @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted transition hover:bg-cream-deep hover:text-ink;
+    }
+    .nav-link-active {
+        @apply bg-primary-soft font-medium text-primary-dark hover:bg-primary-soft hover:text-primary-dark;
+    }
+}
+
+@utility img-cover {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+}
+
+dialog::backdrop {
+    background: rgb(51 51 51 / 0.35);
+    backdrop-filter: blur(2px);
+}
+
+/* ---------- Peta JajanYuk (Leaflet) ---------- */
+.leaflet-container {
+    isolation: isolate;
+    font-family: inherit;
+    background: var(--color-cream-deep);
+}
+
+.peta-pin-wrap {
+    background: transparent;
+    border: 0;
+}
+
+.peta-pin {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin: 1px;
+    border: 3px solid #fff;
+    border-radius: 50% 50% 50% 0;
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: 0 6px 14px -4px rgb(139 69 19 / 0.55);
+    transform: rotate(-45deg);
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.peta-pin i {
+    transform: rotate(45deg);
+    font-size: 13px;
+}
+
+.peta-pin:hover,
+.peta-pin-aktif {
+    transform: rotate(-45deg) scale(1.15);
+}
+
+.peta-pin-aktif {
+    box-shadow:
+        0 0 0 6px rgb(217 119 54 / 0.25),
+        0 8px 16px -4px rgb(139 69 19 / 0.6);
+}
+
+.peta-pin-tutup {
+    background: #9a8a7c;
+}
+
+.peta-pin-kampus {
+    width: 42px;
+    height: 42px;
+    background: var(--color-secondary);
+}
+
+.peta-pin-kampus i {
+    font-size: 16px;
+}
+
+.peta-popup .leaflet-popup-content-wrapper {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lift);
+}
+
+.peta-popup .leaflet-popup-content {
+    margin: 0;
+    width: 240px !important;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.peta-popup .leaflet-popup-close-button {
+    z-index: 2;
+    top: 8px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.92);
+    color: var(--color-ink);
+    font-size: 16px;
+    line-height: 26px;
+    text-align: center;
+    padding: 0;
+}
+
+.peta-kartu .peta-foto {
+    display: block;
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    background: var(--color-cream-deep);
+}
+
+.peta-kartu .peta-isi {
+    padding: 12px 14px 14px;
+}
+
+.peta-kartu .peta-nama {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ink);
+}
+
+.peta-kartu .peta-meta {
+    margin: 4px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.peta-kartu .peta-status {
+    border-radius: 9999px;
+    padding: 1px 8px;
+    font-weight: 500;
+}
+
+.peta-kartu .peta-buka {
+    background: var(--color-success-soft);
+    color: var(--color-success);
+}
+
+.peta-kartu .peta-tutup {
+    background: #f1f1ef;
+    color: #666;
+}
+
+.peta-kartu .peta-harga {
+    margin: 6px 0 0;
+    font-weight: 600;
+    color: var(--color-secondary);
+}
+
+.peta-kartu .peta-aksi {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.peta-popup .peta-kartu .peta-tombol {
+    flex: 1;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    padding: 7px 10px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-ink);
+    text-decoration: none;
+}
+
+.peta-popup .peta-kartu .peta-utama {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.peta-item-aktif {
+    background: var(--color-primary-soft);
+}

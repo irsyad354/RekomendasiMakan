@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('kode', '429')
+@section('icon', 'fa-hourglass-half')
+@section('judul', 'Terlalu banyak percobaan')
+@section('pesan', 'Demi keamanan, percobaan masuk dibatasi 5 kali per 15 menit. Silakan coba lagi nanti.')

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export PATH="$HOME/.local/bin:$PATH"
+
+# Format file PHP dengan Laravel Pint (abaikan file selain .php).
+files=()
+for f in "$@"; do
+  case "$f" in *.php) [[ "$f" == *.blade.php ]] || files+=("$f") ;; esac
+done
+if [ "$#" -eq 0 ]; then
+  exec vendor/bin/pint
+elif [ "${#files[@]}" -gt 0 ]; then
+  exec vendor/bin/pint "${files[@]}"
+fi

@@ -1,0 +1,5 @@
+@extends('errors.layout')
+@section('kode', '503')
+@section('icon', 'fa-screwdriver-wrench')
+@section('judul', 'Sedang perawatan')
+@section('pesan', 'JajanYuk sedang diperbarui. Silakan kembali sebentar lagi.')

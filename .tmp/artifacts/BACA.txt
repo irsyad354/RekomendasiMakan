@@ -1,0 +1,1 @@
+JajanYuk.zip berisi kode sumber lengkap proyek Laravel JajanYuk (tanpa vendor/node_modules).

@@ -1,0 +1,14 @@
+{
+  // Perubahan dependensi, migrasi, atau seeder menjalankan ulang install + dev.
+  "installOn": [
+    "composer.json",
+    "composer.lock",
+    "package.json",
+    "pnpm-lock.yaml",
+    "database/migrations/**",
+    "database/seeders/**"
+  ],
+  // `php artisan serve` memuat ulang kode PHP/Blade per request dan
+  // `vite build --watch` menangani CSS/JS, jadi tidak perlu restart tambahan.
+  "restartOn": []
+}
